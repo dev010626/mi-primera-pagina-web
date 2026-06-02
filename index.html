@@ -1,0 +1,1146 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Cafetería Delicias</title>
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <!-- Iconos -->
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        :root {
+            --cafe-oscuro: #3e2723;
+            --cafe: #6f4e37;
+            --cafe-claro: #c08b5c;
+            --beige: #f8f5f2;
+            --blanco: #ffffff;
+            --texto: #2d2d2d;
+            --gris: #666;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: var(--beige);
+            color: var(--texto);
+            line-height: 1.6;
+        }
+
+        /* ===== NAVBAR ===== */
+        nav {
+            width: 100%;
+            background: rgba(62, 39, 35, 0.95);
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: 1000;
+            backdrop-filter: blur(10px);
+        }
+
+        .nav-contenedor {
+            max-width: 1200px;
+            margin: auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 18px 20px;
+        }
+
+        .logo {
+            color: white;
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+
+        .menu-nav {
+            display: flex;
+            gap: 25px;
+        }
+
+        .menu-nav a {
+            color: white;
+            text-decoration: none;
+            transition: 0.3s;
+            font-weight: 500;
+        }
+
+        .menu-nav a:hover {
+            color: var(--cafe-claro);
+        }
+
+        /* ===== HERO ===== */
+        header {
+            min-height: 100vh;
+            background:
+                linear-gradient(rgba(0, 0, 0, 0.55),
+                    rgba(0, 0, 0, 0.55)),
+                url('https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?q=80&w=1400')
+                center/cover no-repeat;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: white;
+            padding: 20px;
+        }
+
+        .hero {
+            max-width: 800px;
+            animation: aparecer 1s ease;
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 35px;
+            color: #f1f1f1;
+        }
+
+        .btn {
+            display: inline-block;
+            background: linear-gradient(135deg,
+                    var(--cafe),
+                    var(--cafe-claro));
+            color: white;
+            text-decoration: none;
+            padding: 14px 35px;
+            border-radius: 40px;
+            transition: 0.3s;
+            font-weight: 600;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+        }
+
+        .btn:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 25px rgba(0, 0, 0, 0.3);
+        }
+
+        /* ===== SECCIONES ===== */
+        section {
+            padding: 100px 20px;
+        }
+
+        .contenedor {
+            max-width: 1200px;
+            margin: auto;
+        }
+
+        .titulo {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .titulo h2 {
+            font-size: 2.7rem;
+            color: var(--cafe-oscuro);
+            margin-bottom: 15px;
+        }
+
+        .titulo p {
+            color: var(--gris);
+            max-width: 700px;
+            margin: auto;
+        }
+
+        /* ===== NOSOTROS ===== */
+        .nosotros {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 50px;
+            align-items: center;
+        }
+
+        .nosotros img {
+            width: 100%;
+            border-radius: 25px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        .nosotros-texto h3 {
+            font-size: 2rem;
+            margin-bottom: 20px;
+            color: var(--cafe);
+        }
+
+        .nosotros-texto p {
+            margin-bottom: 20px;
+            color: var(--gris);
+        }
+
+        /* ===== MENÚ ===== */
+        .menu {
+            background: #fffaf5;
+        }
+
+        .productos {
+            display: grid;
+            grid-template-columns: repeat(auto-fit,
+                    minmax(260px, 1fr));
+            gap: 30px;
+        }
+
+        .producto {
+            background: white;
+            padding: 30px;
+            border-radius: 22px;
+            transition: 0.35s ease;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .producto:hover {
+            transform: translateY(-10px);
+        }
+
+        .producto::before {
+            content: "";
+            position: absolute;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(to right,
+                    var(--cafe),
+                    var(--cafe-claro));
+            top: 0;
+            left: 0;
+        }
+
+        .producto i {
+            font-size: 2.5rem;
+            color: var(--cafe);
+            margin-bottom: 20px;
+        }
+
+        .producto h3 {
+            margin-bottom: 15px;
+            color: var(--cafe-oscuro);
+        }
+
+        .producto p {
+            color: var(--gris);
+            margin-bottom: 20px;
+        }
+
+        .precio {
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: var(--cafe);
+        }
+
+        /* ===== GALERÍA ===== */
+        .galeria-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit,
+                    minmax(280px, 1fr));
+            gap: 25px;
+        }
+
+        .galeria-grid img {
+            width: 100%;
+            height: 280px;
+            object-fit: cover;
+            border-radius: 18px;
+            transition: 0.4s;
+            cursor: pointer;
+        }
+
+        .galeria-grid img:hover {
+            transform: scale(1.04);
+        }
+
+        /* ===== CONTACTO ===== */
+        .contacto {
+            background: linear-gradient(135deg,
+                    var(--cafe-oscuro),
+                    var(--cafe));
+            color: white;
+            text-align: center;
+        }
+
+        .contacto h2 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+        }
+
+        .contacto p {
+            margin-bottom: 15px;
+        }
+
+        .redes {
+            margin-top: 30px;
+        }
+
+        .redes a {
+            color: white;
+            margin: 0 10px;
+            font-size: 1.5rem;
+            transition: 0.3s;
+        }
+
+        .redes a:hover {
+            color: var(--cafe-claro);
+        }
+
+        /* ===== FOOTER ===== */
+        footer {
+            background: #2a1a17;
+            color: #ccc;
+            text-align: center;
+            padding: 25px;
+            font-size: 0.95rem;
+        }
+
+        /* ===== ANIMACIONES ===== */
+        @keyframes aparecer {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media(max-width: 768px) {
+
+            .hero h1 {
+                font-size: 2.7rem;
+            }
+
+            .menu-nav {
+                display: none;
+            }
+
+            .titulo h2 {
+                font-size: 2rem;
+            }
+
+            section {
+                padding: 80px 20px;
+            }
+        }
+        /* ===== HERO MODERNO ===== */
+header {
+    min-height: 100vh;
+    position: relative;
+    overflow: hidden;
+
+    background:
+        linear-gradient(rgba(0, 0, 0, 0.55),
+        rgba(0, 0, 0, 0.65)),
+        url('https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?q=80&w=1600')
+        center/cover no-repeat;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 20px;
+}
+
+.hero-overlay {
+    position: absolute;
+    inset: 0;
+    background:
+        radial-gradient(circle at top right,
+        rgba(192, 139, 92, 0.25),
+        transparent 30%);
+}
+
+.hero {
+    position: relative;
+    z-index: 2;
+    max-width: 850px;
+    animation: aparecer 1s ease;
+}
+
+.hero-tag {
+    display: inline-block;
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    padding: 10px 22px;
+    border-radius: 50px;
+    color: #fff;
+    margin-bottom: 25px;
+    backdrop-filter: blur(10px);
+    font-size: 0.95rem;
+    letter-spacing: 1px;
+}
+
+.hero h1 {
+    font-size: 5rem;
+    line-height: 1.1;
+    margin-bottom: 25px;
+    font-weight: 700;
+    color: white;
+    text-shadow: 0 5px 20px rgba(0, 0, 0, 0.35);
+}
+
+.hero p {
+    font-size: 1.2rem;
+    color: #f1f1f1;
+    max-width: 700px;
+    margin: auto auto 40px;
+    line-height: 1.8;
+}
+
+.hero-botones {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.btn {
+    display: inline-block;
+    background: linear-gradient(135deg,
+            var(--cafe),
+            var(--cafe-claro));
+    color: white;
+    text-decoration: none;
+    padding: 15px 38px;
+    border-radius: 50px;
+    font-weight: 600;
+    transition: 0.35s;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+}
+
+.btn:hover {
+    transform: translateY(-5px);
+}
+
+.btn-secundario {
+    display: inline-block;
+    padding: 15px 38px;
+    border-radius: 50px;
+    text-decoration: none;
+    color: white;
+    border: 1px solid rgba(255,255,255,0.3);
+    background: rgba(255,255,255,0.08);
+    backdrop-filter: blur(10px);
+    transition: 0.35s;
+    font-weight: 500;
+}
+
+.btn-secundario:hover {
+    background: rgba(255,255,255,0.18);
+    transform: translateY(-5px);
+}
+
+/* ===== RESPONSIVE ===== */
+@media(max-width: 768px) {
+
+    .hero h1 {
+        font-size: 3rem;
+    }
+
+    .hero p {
+        font-size: 1rem;
+    }
+
+    .hero-botones {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .btn,
+    .btn-secundario {
+        width: 100%;
+        max-width: 280px;
+    }
+}
+/* ===== MENÚ MODERNO ===== */
+.menu {
+    background:
+        linear-gradient(to bottom,
+        #fffaf5,
+        #f8f5f2);
+}
+
+.subtitulo-menu {
+    display: inline-block;
+    margin-bottom: 15px;
+    color: var(--cafe);
+    font-weight: 600;
+    letter-spacing: 1px;
+    font-size: 0.95rem;
+}
+
+.productos {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,
+            minmax(280px, 1fr));
+    gap: 35px;
+}
+
+.producto {
+    background: rgba(255,255,255,0.85);
+    backdrop-filter: blur(12px);
+    border-radius: 28px;
+    padding: 30px;
+    position: relative;
+    overflow: hidden;
+    transition: 0.4s ease;
+    border: 1px solid rgba(0,0,0,0.05);
+    box-shadow: 0 12px 30px rgba(0,0,0,0.08);
+}
+
+.producto::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 5px;
+    background: linear-gradient(to right,
+            var(--cafe),
+            var(--cafe-claro));
+}
+
+.producto:hover {
+    transform: translateY(-12px);
+    box-shadow: 0 18px 40px rgba(0,0,0,0.12);
+}
+
+.producto-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+.icono-producto {
+    width: 70px;
+    height: 70px;
+    border-radius: 20px;
+    background: linear-gradient(135deg,
+            rgba(111,78,55,0.12),
+            rgba(192,139,92,0.18));
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.icono-producto i {
+    font-size: 2rem;
+    color: var(--cafe);
+}
+
+.badge {
+    background: rgba(192,139,92,0.15);
+    color: var(--cafe);
+    padding: 8px 15px;
+    border-radius: 50px;
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+.producto h3 {
+    font-size: 1.4rem;
+    margin-bottom: 15px;
+    color: var(--cafe-oscuro);
+}
+
+.producto p {
+    color: var(--gris);
+    line-height: 1.8;
+    margin-bottom: 25px;
+}
+
+.producto-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.precio {
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: var(--cafe);
+}
+
+.btn-producto {
+    text-decoration: none;
+    background: linear-gradient(135deg,
+            var(--cafe),
+            var(--cafe-claro));
+    color: white;
+    padding: 12px 22px;
+    border-radius: 50px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    transition: 0.35s;
+}
+
+.btn-producto:hover {
+    transform: scale(1.05);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+}
+
+/* ===== RESPONSIVE ===== */
+@media(max-width: 768px) {
+
+    .producto {
+        padding: 25px;
+    }
+
+    .producto-footer {
+        flex-direction: column;
+        gap: 15px;
+        align-items: flex-start;
+    }
+
+    .btn-producto {
+        width: 100%;
+        text-align: center;
+    }
+}
+/* ===== GALERÍA MODERNA ===== */
+.galeria {
+    background: linear-gradient(to bottom,
+            #f8f5f2,
+            #fffaf5);
+}
+
+.subtitulo-galeria {
+    display: inline-block;
+    margin-bottom: 15px;
+    color: var(--cafe);
+    font-weight: 600;
+    letter-spacing: 1px;
+    font-size: 0.95rem;
+}
+
+.galeria-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-auto-rows: 280px;
+    gap: 25px;
+}
+
+.galeria-item {
+    position: relative;
+    overflow: hidden;
+    border-radius: 25px;
+    cursor: pointer;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.12);
+}
+
+.galeria-item.grande {
+    grid-column: span 2;
+}
+
+.galeria-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.6s ease;
+}
+
+.galeria-item:hover img {
+    transform: scale(1.12);
+}
+
+.overlay-galeria {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top,
+            rgba(0,0,0,0.75),
+            rgba(0,0,0,0.15));
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 30px;
+    color: white;
+    opacity: 0;
+    transition: 0.4s ease;
+}
+
+.galeria-item:hover .overlay-galeria {
+    opacity: 1;
+}
+
+.overlay-galeria h3 {
+    font-size: 1.5rem;
+    margin-bottom: 10px;
+    transform: translateY(20px);
+    transition: 0.4s ease;
+}
+
+.overlay-galeria p {
+    font-size: 0.95rem;
+    color: #f1f1f1;
+    transform: translateY(20px);
+    transition: 0.5s ease;
+}
+
+.galeria-item:hover .overlay-galeria h3,
+.galeria-item:hover .overlay-galeria p {
+    transform: translateY(0);
+}
+
+/* ===== EFECTO BRILLO ===== */
+.galeria-item::before {
+    content: "";
+    position: absolute;
+    top: -100%;
+    left: -100%;
+    width: 200%;
+    height: 200%;
+    background: linear-gradient(
+        120deg,
+        transparent,
+        rgba(255,255,255,0.15),
+        transparent
+    );
+    transform: rotate(25deg);
+    transition: 0.8s;
+    z-index: 2;
+}
+
+.galeria-item:hover::before {
+    top: 100%;
+    left: 100%;
+}
+
+/* ===== RESPONSIVE ===== */
+@media(max-width: 900px) {
+
+    .galeria-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .galeria-item.grande {
+        grid-column: span 2;
+    }
+}
+
+@media(max-width: 768px) {
+
+    .galeria-grid {
+        grid-template-columns: 1fr;
+        grid-auto-rows: 260px;
+    }
+
+    .galeria-item.grande {
+        grid-column: span 1;
+    }
+
+    .overlay-galeria {
+        opacity: 1;
+    }
+}
+/* ===== BOTÓN FLOTANTE WHATSAPP ===== */
+.whatsapp-float {
+    position: fixed;
+    width: 65px;
+    height: 65px;
+    bottom: 25px;
+    right: 25px;
+
+    background: linear-gradient(135deg,
+            #25d366,
+            #1ebe5d);
+
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    font-size: 2rem;
+    text-decoration: none;
+
+    box-shadow: 0 10px 25px rgba(0,0,0,0.25);
+
+    z-index: 9999;
+
+    transition: 0.35s ease;
+    animation: pulseWhatsapp 2s infinite;
+}
+
+.whatsapp-float:hover {
+    transform: scale(1.12) translateY(-5px);
+    box-shadow: 0 15px 30px rgba(0,0,0,0.3);
+}
+
+/* ===== ANIMACIÓN ===== */
+@keyframes pulseWhatsapp {
+    0% {
+        box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.6);
+    }
+
+    70% {
+        box-shadow: 0 0 0 18px rgba(37, 211, 102, 0);
+    }
+
+    100% {
+        box-shadow: 0 0 0 0 rgba(37, 211, 102, 0);
+    }
+}
+
+/* ===== RESPONSIVE ===== */
+@media(max-width: 768px) {
+
+    .whatsapp-float {
+        width: 60px;
+        height: 60px;
+        font-size: 1.8rem;
+        bottom: 20px;
+        right: 20px;
+    }
+}
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <nav>
+        <div class="nav-contenedor">
+            <div class="logo">☕ Café Delicias</div>
+
+            <div class="menu-nav">
+                <a href="#inicio">Inicio</a>
+                <a href="#nosotros">Nosotros</a>
+                <a href="#menu">Menú</a>
+                <a href="#galeria">Galería</a>
+                <a href="#contacto">Contacto</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO -->
+    <header id="inicio">
+    <div class="hero-overlay"></div>
+
+    <div class="hero">
+        <span class="hero-tag">
+            ☕ Café artesanal desde 2026
+        </span>
+
+        <h1>
+            El sabor perfecto<br>
+            en cada taza
+        </h1>
+
+        <p>
+            Vive una experiencia única con cafés de especialidad,
+            postres artesanales y un ambiente elegante diseñado
+            para disfrutar cada momento.
+        </p>
+
+        <div class="hero-botones">
+            <a href="#menu" class="btn">
+                Ver Menú
+            </a>
+
+            <a href="#nosotros" class="btn-secundario">
+                Conócenos
+            </a>
+        </div>
+    </div>
+</header>
+
+    <!-- NOSOTROS -->
+    <section id="nosotros">
+        <div class="contenedor nosotros">
+
+            <img src="https://images.unsplash.com/photo-1511920170033-f8396924c348?q=80&w=1200"
+                alt="Cafetería">
+
+            <div class="nosotros-texto">
+                <h3>Bienvenido a Café Delicias</h3>
+
+                <p>
+                    Somos una cafetería creada para quienes disfrutan
+                    el aroma del café recién preparado y los pequeños
+                    momentos especiales.
+                </p>
+
+                <p>
+                    Cada bebida está hecha con ingredientes de calidad,
+                    granos seleccionados y pasión por el buen café.
+                </p>
+
+                <a href="#contacto" class="btn">
+                    Reservar Mesa
+                </a>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- MENÚ -->
+   <section class="menu" id="menu">
+
+    <div class="contenedor">
+
+        <div class="titulo">
+            <span class="subtitulo-menu">
+                ☕ Especialidades de la casa
+            </span>
+
+            <h2>Nuestro Menú</h2>
+
+            <p>
+                Descubre bebidas y postres preparados artesanalmente
+                con ingredientes premium y el auténtico sabor del café.
+            </p>
+        </div>
+
+        <div class="productos">
+
+            <!-- PRODUCTO -->
+            <div class="producto">
+                <div class="producto-top">
+                    <div class="icono-producto">
+                        <i class="fa-solid fa-mug-hot"></i>
+                    </div>
+
+                    <span class="badge">
+                        Popular
+                    </span>
+                </div>
+
+                <h3>Espresso Premium</h3>
+
+                <p>
+                    Café intenso y aromático elaborado
+                    con granos seleccionados de alta calidad.
+                </p>
+
+                <div class="producto-footer">
+                    <span class="precio">$45 MXN</span>
+
+                    <a href="#" class="btn-producto">
+                        Ordenar
+                    </a>
+                </div>
+            </div>
+
+            <!-- PRODUCTO -->
+            <div class="producto">
+                <div class="producto-top">
+                    <div class="icono-producto">
+                        <i class="fa-solid fa-coffee"></i>
+                    </div>
+
+                    <span class="badge">
+                        Favorito
+                    </span>
+                </div>
+
+                <h3>Cappuccino Cremoso</h3>
+
+                <p>
+                    La mezcla perfecta entre espresso,
+                    leche vaporizada y espuma suave.
+                </p>
+
+                <div class="producto-footer">
+                    <span class="precio">$65 MXN</span>
+
+                    <a href="#" class="btn-producto">
+                        Ordenar
+                    </a>
+                </div>
+            </div>
+
+            <!-- PRODUCTO -->
+            <div class="producto">
+                <div class="producto-top">
+                    <div class="icono-producto">
+                        <i class="fa-solid fa-glass-water"></i>
+                    </div>
+
+                    <span class="badge">
+                        Nuevo
+                    </span>
+                </div>
+
+                <h3>Latte Vainilla</h3>
+
+                <p>
+                    Café suave con leche espumosa
+                    y un delicado toque de vainilla natural.
+                </p>
+
+                <div class="producto-footer">
+                    <span class="precio">$70 MXN</span>
+
+                    <a href="#" class="btn-producto">
+                        Ordenar
+                    </a>
+                </div>
+            </div>
+
+            <!-- PRODUCTO -->
+            <div class="producto">
+                <div class="producto-top">
+                    <div class="icono-producto">
+                        <i class="fa-solid fa-cake-candles"></i>
+                    </div>
+
+                    <span class="badge">
+                        Dulce
+                    </span>
+                </div>
+
+                <h3>Cheesecake Artesanal</h3>
+
+                <p>
+                    Delicioso cheesecake cremoso
+                    con base crujiente y sabor irresistible.
+                </p>
+
+                <div class="producto-footer">
+                    <span class="precio">$80 MXN</span>
+
+                    <a href="#" class="btn-producto">
+                        Ordenar
+                    </a>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+    <!-- GALERÍA -->
+    <section id="galeria" class="galeria">
+
+    <div class="contenedor">
+
+        <div class="titulo">
+            <span class="subtitulo-galeria">
+                ☕ Momentos especiales
+            </span>
+
+            <h2>Nuestra Galería</h2>
+
+            <p>
+                Descubre el aroma, sabor y estilo que hacen
+                única cada experiencia en Café Delicias.
+            </p>
+        </div>
+
+        <div class="galeria-grid">
+
+            <!-- IMAGEN -->
+            <div class="galeria-item">
+                <img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?q=80&w=1200"
+                    alt="Café">
+
+                <div class="overlay-galeria">
+                    <h3>Café Premium</h3>
+                    <p>Granos seleccionados y sabor intenso.</p>
+                </div>
+            </div>
+
+            <!-- IMAGEN -->
+            <div class="galeria-item grande">
+                <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?q=80&w=1200"
+                    alt="Latte">
+
+                <div class="overlay-galeria">
+                    <h3>Latte Art</h3>
+                    <p>El arte perfecto en cada taza.</p>
+                </div>
+            </div>
+
+            <!-- IMAGEN -->
+            <div class="galeria-item">
+                <img src="https://images.unsplash.com/photo-1517701604599-bb29b565090c?q=80&w=1200"
+                    alt="Postre">
+
+                <div class="overlay-galeria">
+                    <h3>Postres Artesanales</h3>
+                    <p>Dulces irresistibles hechos al momento.</p>
+                </div>
+            </div>
+
+            <!-- IMAGEN -->
+            <div class="galeria-item">
+                <img src="https://images.unsplash.com/photo-1521017432531-fbd92d768814?q=80&w=1200"
+                    alt="Cafetería">
+
+                <div class="overlay-galeria">
+                    <h3>Ambiente Acogedor</h3>
+                    <p>Espacios diseñados para disfrutar.</p>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+    <!-- CONTACTO -->
+    <section class="contacto" id="contacto">
+
+        <div class="contenedor">
+
+            <h2>Visítanos</h2>
+
+            <p>
+                ☕ Abierto todos los días de 8:00 AM a 10:00 PM
+            </p>
+
+            <p>
+                📍 Centro de la ciudad
+            </p>
+
+            <p>
+                📞 +52 222 123 4567
+            </p>
+
+            <div class="redes">
+                <a href="#"><i class="fab fa-facebook"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-whatsapp"></i></a>
+            </div>
+
+        </div>
+
+    </section>
+<!-- BOTÓN FLOTANTE WHATSAPP -->
+<a href="https://wa.me/522221234567" 
+   class="whatsapp-float" 
+   target="_blank">
+
+    <i class="fab fa-whatsapp"></i>
+
+</a>
+    <!-- FOOTER -->
+    <footer>
+        © 2026 Café Delicias | Todos los derechos reservados
+    </footer>
+
+</body>
+
+</html>
